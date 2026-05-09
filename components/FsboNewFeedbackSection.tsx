@@ -1,0 +1,33 @@
+import { useRouter } from 'expo-router';
+
+import { FeedbackListSection, type FeedbackEntry } from '@/components/FeedbackListSection';
+
+export type FsboNewFeedbackSectionProps = {
+  entries?: FeedbackEntry[];
+  isLoading?: boolean;
+  isPending?: boolean;
+  onMarkRead?: (listingId: string) => void;
+};
+
+export function FsboNewFeedbackSection({
+  entries = [],
+  isLoading = false,
+  isPending = false,
+  onMarkRead,
+}: FsboNewFeedbackSectionProps) {
+  const router = useRouter();
+  if (isLoading || entries.length === 0) return null;
+  return (
+    <FeedbackListSection
+      title={`New Feedback (${entries.length})`}
+      entries={entries}
+      loading={isLoading}
+      highlightNew
+      pending={isPending}
+      onView={(entry) => {
+        onMarkRead?.(entry.listing_id);
+        router.push(`/owner/listings/${entry.listing_id}/feedback` as never);
+      }}
+    />
+  );
+}
